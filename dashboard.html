@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSync – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dash-body">
+
+<div class="app-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </div>
+      <span class="logo-text">ShopSync</span>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+      <a class="nav-link active" href="dashboard.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-link" href="#" id="settingsLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-link logout-link" href="login.html" onclick="localStorage.removeItem('shopuser')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+          <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-right">
+
+        <div class="notif-wrap">
+          <button class="icon-btn" id="bellBtn" title="Notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <p class="notif-title">Notifications</p>
+            <ul id="notifList" class="notif-list"></ul>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="homeBtn" title="Back to top">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </button>
+
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatarLetter">C</div>
+          <div class="user-meta">
+            <span class="u-name" id="userName">Customer</span>
+            <span class="u-role">Member</span>
+          </div>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#AAA" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Customer Purchase Analytics</h1>
+        <p class="page-sub">View your customers' monthly purchase insights.</p>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-text">
+          <p class="stat-lbl">Total Spent</p>
+          <h2 class="stat-val" id="totalSpent">&#8377;0</h2>
+          <span class="stat-period">This month</span>
+        </div>
+        <div class="stat-ico gold">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-text">
+          <p class="stat-lbl">Items Purchased</p>
+          <h2 class="stat-val" id="itemsPurchased">0</h2>
+          <span class="stat-period">This month</span>
+        </div>
+        <div class="stat-ico brown">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-text">
+          <p class="stat-lbl">Total Orders</p>
+          <h2 class="stat-val" id="totalOrders">0</h2>
+          <span class="stat-period">This month</span>
+        </div>
+        <div class="stat-ico tan">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card top-card">
+        <div class="stat-text">
+          <p class="stat-lbl">Top Product</p>
+          <h2 class="stat-val top-name" id="topProductName">&#8211;</h2>
+          <span class="stat-period" id="topProductQty">0 units</span>
+        </div>
+        <div class="top-emoji" id="topEmoji">&#128722;</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="chart-card line-card">
+        <div class="chart-hdr">
+          <h3 class="card-title">Purchase Trend</h3>
+          <select class="period-sel"><option>This Month</option></select>
+        </div>
+        <div class="line-wrap">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card pie-card">
+        <h3 class="card-title">Items Breakdown</h3>
+        <div class="pie-body">
+          <ul class="pie-legend" id="pieLegend"></ul>
+          <div class="donut-box">
+            <canvas id="pieChart" width="140" height="140"></canvas>
+            <div class="donut-label" id="donutLabel">&#8211;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Lists -->
+    <div class="lists-row">
+      <div class="list-card">
+        <h3 class="card-title">Most Purchased</h3>
+        <ul id="mostList" class="prod-list"></ul>
+      </div>
+      <div class="list-card">
+        <h3 class="card-title">Least Purchased</h3>
+        <ul id="leastList" class="prod-list"></ul>
+      </div>
+      <div class="list-card">
+        <h3 class="card-title">Most Favorited</h3>
+        <ul id="favList" class="prod-list"></ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="settings-modal">
+    <div class="settings-modal-head">
+      <h3>Settings</h3>
+      <button class="modal-close" id="closeSettings">&times;</button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">Mobile Number</span>
+      <span class="settings-value" id="settingsPhone">-</span>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">Account Type</span>
+      <span class="settings-value">Customer</span>
+    </div>
+    <button class="settings-logout-btn" id="settingsLogout">Logout</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    loadData();
+    initUI();
+  });
+</script>
+</body>
+</html>
